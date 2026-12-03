@@ -34,7 +34,13 @@ PIRAMIDKI_SLUGS = ["piramidka-amo", "piramidka-senso", "piramidka-vero"]
 
 # Товары, которые есть на сайте, но клиент не вывел их на страницу категории.
 # Дедуп: если слаг позже появится в категории — категория не задвоится, товар один.
-EXTRA_SLUGS = {"nabir-7": "Дегустаційні набори"}
+EXTRA_SLUGS = {
+    "nabir-7": "Дегустаційні набори",
+    # 03.12.2026: у категорії 26 товарів, але пагінація сайту на 3-й сторінці повторює №17/№18
+    # замість №5/№6, тож обходом сторінок їх не дістати. Самі товари на сайті є.
+    "nabir-5": "Дегустаційні набори",
+    "nabir-6": "Дегустаційні набори",
+}
 
 # Ручные категории для товаров (перекрывают то, как товар разложен на сайте).
 CATEGORY_OVERRIDES = {
@@ -83,6 +89,7 @@ NON_PRODUCT.update({
     "drip-kava-bez-kofeyinu-smakova", "drip-kava-bez-kofeyinu-monosortova",
     "drip-kava-bez-kofeyinu-kolumbiya", "dostavka-do-krayin-eu",
     "melena-zernova-bez-kofeyinu-kolumbiya",
+    "drip-kava", "kava-v-piramidkakh",  # сторінки категорій з меню сайту, не товари
     # прибрані з швидкого каталогу на прохання клієнта (26.08.2026)
     "kava-u-zerni-keniia-ab-handege",
 })
@@ -107,6 +114,7 @@ def collect_products_from_category(cat_slug):
         return sorted(result)
     all_slugs = set()
     page = 1
+    expected = None
     while True:
         url = f"{BASE}/{cat_slug}" + (f"?page={page}" if page > 1 else "")
         try:
@@ -123,6 +131,9 @@ def collect_products_from_category(cat_slug):
                 continue
             page_products.add(h)
 
+        if expected is None:
+            m = re.search(r'"numberOfItems"\s*:\s*(\d+)', html)
+            expected = int(m.group(1)) if m else 0
         new_products = page_products - all_slugs
         if not new_products:
             break  # ничего нового = дошли до конца
@@ -134,6 +145,8 @@ def collect_products_from_category(cat_slug):
         page += 1
         if page > 20:  # safety
             break
+    if expected and len(all_slugs) < expected:
+        print(f"    ⚠ {cat_slug}: сайт каже {expected} товарів, сторінками знайдено {len(all_slugs)} — частину не видно через пагінацію сайту")
     return sorted(all_slugs)
 
 
