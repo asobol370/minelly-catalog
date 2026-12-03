@@ -36,6 +36,24 @@ PIRAMIDKI_SLUGS = ["piramidka-amo", "piramidka-senso", "piramidka-vero"]
 # Дедуп: если слаг позже появится в категории — категория не задвоится, товар один.
 EXTRA_SLUGS = {"nabir-7": "Дегустаційні набори"}
 
+# Ручные категории для товаров (перекрывают то, как товар разложен на сайте).
+CATEGORY_OVERRIDES = {
+    # святкові набори 03.12.2026, просьба Влада
+    "sviatkovii-nabir-drip-kavi-minelly-miks-arabiki":
+        ["DRIP - кава без доданків", "Дегустаційні набори"],
+    "sviatkovii-nabir-drip-kavi-minelly-miks-aromatizovanoyi-arabiki":
+        ["DRIP - кава смакова", "Дегустаційні набори"],
+    "komplekt-iz-dvox-sviatkovix-naboriv-s":
+        ["DRIP - кава без доданків", "DRIP - кава смакова", "Дегустаційні набори"],
+}
+
+# Закреплённые товары: показываются первыми в «Всі» и в каждой своей категории, в этом порядке.
+PINNED_SLUGS = [
+    "sviatkovii-nabir-drip-kavi-minelly-miks-arabiki",
+    "sviatkovii-nabir-drip-kavi-minelly-miks-aromatizovanoyi-arabiki",
+    "komplekt-iz-dvox-sviatkovix-naboriv-s",
+]
+
 # Товары, которые клиент попросил убрать из меню (даже если они есть на сайте).
 EXCLUDE_SLUGS = {
     "kava-melena-minelly-braziliia-zovtii-burbon-200-g",  # 18.11.2026, просьба Влада
@@ -270,7 +288,9 @@ def main():
         if not p:
             print(f"[{i}/{len(all_slugs)}] ✗ {slug}: no product schema")
             continue
-        p["categories"] = slug_to_cats.get(slug, [])
+        p["categories"] = list(CATEGORY_OVERRIDES.get(slug) or slug_to_cats.get(slug, []))
+        if slug in PINNED_SLUGS:
+            p["pin"] = PINNED_SLUGS.index(slug) + 1
         local = download_image(p.pop("image_url", None))
         p["image"] = local
         if not local:

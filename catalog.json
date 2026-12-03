@@ -175,9 +175,11 @@
     "url": "https://minelly.com.ua/komplekt-iz-dvox-sviatkovix-naboriv-s",
     "categories": [
       "DRIP - кава без доданків",
-      "DRIP - кава смакова"
+      "DRIP - кава смакова",
+      "Дегустаційні набори"
     ],
-    "image": "images/misecki-2-st.webp"
+    "image": "images/misecki-2-st.webp",
+    "pin": 3
   },
   {
     "name": "Святковий набір дріп-кави Minelly «Мікс арабіки»",
@@ -191,7 +193,8 @@
       "DRIP - кава без доданків",
       "Дегустаційні набори"
     ],
-    "image": "images/misecok-zelenii.webp"
+    "image": "images/misecok-zelenii.webp",
+    "pin": 1
   },
   {
     "name": "Кава в зернах Minelly Гондурас Марагоджип",
@@ -2039,9 +2042,11 @@
     "in_stock": true,
     "url": "https://minelly.com.ua/sviatkovii-nabir-drip-kavi-minelly-miks-aromatizovanoyi-arabiki",
     "categories": [
-      "DRIP - кава смакова"
+      "DRIP - кава смакова",
+      "Дегустаційні набори"
     ],
-    "image": "images/misecok-cervonii.webp"
+    "image": "images/misecok-cervonii.webp",
+    "pin": 2
   },
   {
     "name": "Набір дріп-кави Minelly №16 «Оро, Крема»",
