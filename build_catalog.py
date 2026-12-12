@@ -43,25 +43,18 @@ EXTRA_SLUGS = {
 }
 
 # Ручные категории для товаров (перекрывают то, как товар разложен на сайте).
-CATEGORY_OVERRIDES = {
-    # святкові набори 03.12.2026, просьба Влада
-    "sviatkovii-nabir-drip-kavi-minelly-miks-arabiki":
-        ["DRIP - кава без доданків", "Дегустаційні набори"],
-    "sviatkovii-nabir-drip-kavi-minelly-miks-aromatizovanoyi-arabiki":
-        ["DRIP - кава смакова", "Дегустаційні набори"],
-    "komplekt-iz-dvox-sviatkovix-naboriv-s":
-        ["DRIP - кава без доданків", "DRIP - кава смакова", "Дегустаційні набори"],
-}
+CATEGORY_OVERRIDES = {}
 
 # Закреплённые товары: показываются первыми в «Всі» и в каждой своей категории, в этом порядке.
-PINNED_SLUGS = [
-    "sviatkovii-nabir-drip-kavi-minelly-miks-arabiki",
-    "sviatkovii-nabir-drip-kavi-minelly-miks-aromatizovanoyi-arabiki",
-    "komplekt-iz-dvox-sviatkovix-naboriv-s",
-]
+PINNED_SLUGS = []
 
 # Товары, которые клиент попросил убрать из меню (даже если они есть на сайте).
 EXCLUDE_SLUGS = {
+    # святкові (новорічні) набори — зняти з меню, 12.12.2026, просьба Влада
+    # (навіть якщо живі на сайті: автопересборка не повинна їх повертати)
+    "sviatkovii-nabir-drip-kavi-minelly-miks-arabiki",
+    "sviatkovii-nabir-drip-kavi-minelly-miks-aromatizovanoyi-arabiki",
+    "komplekt-iz-dvox-sviatkovix-naboriv-s",
     "kava-melena-minelly-braziliia-zovtii-burbon-200-g",  # 18.11.2026, просьба Влада
     "kava-melena-minelly-keniia-aa-200-g",  # 19.11.2026, просьба Влада
     "kava-melena-minelly-gvatemala-antigua-200-g",  # 19.11.2026, просьба Влада
